@@ -30,7 +30,7 @@ def train_flappy(dirpath, hyperparams_path, steps):
     env = FlappyBirdImgObservation(env)
 
     eval_env = gym.make("FlappyBird-v0", max_episode_steps=1000, render_mode="rgb_array", use_lidar = False, background=None)
-    eval_env = FlappyBirdImgObservation(env)
+    eval_env = FlappyBirdImgObservation(eval_env)
 
     eval_env = FrameStackObservation(eval_env, stack_size=4, padding_type="zero")
 
